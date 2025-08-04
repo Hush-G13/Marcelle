@@ -278,4 +278,19 @@ h1, h2, h3, h4, h5, h6 {
   .wrapper {
     transform: scale(0.6);
   }
+  .quote.left,
+  .quote.right {
+    position: static;
+    width: 100%;
+    font-size: 1.4em;
+    line-height: 1.2;
+    color: #9fb798;
+    text-align: center;
+    margin: 10px auto 0 auto;
+    display: block;
+    float: none;
+    padding-bottom: 40px;
+    color: #EEEEFF;
+  }
+ 
 }
