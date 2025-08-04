@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Birthday wish for sainik da</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="wrapper">
+        <div id="scene">
+            <div class="heart"></div>
+            <div class="text">
+                <h1>Happy Birthday</h1>
+                <h2>Marcelle</h2>
+            </div>
+        </div>
+        <div class="falling-hearts"></div>
+        <div class="quote left">My lieftse, daar is niks in die wereld wat ek nie vir jou sal doen nie, ek waardeur als wat jy doen, se en voel vir my partykeer voel ek verdien nie eers ieamand soos jy nie.</div>
+        <div class="quote right">Maar dan remind jy my net hoe jy van my voel en daai gevoel is iets wat ek wens jy almal voel.  I love you more today than yesterday but not as much as tomorrow, </div>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <div class="platform">
+          <button class="youtube-button" onclick="window.open('https://www.youtube.com', '_blank')">CLick Me</button>
+          <div class="platform-message">Happy birthday my lieftse, I love you!</div>
+        </div>
+        
+    </div>
+    <script>
+      const container = document.querySelector('.falling-hearts');
+      const numHearts = 30;
+
+      for (let i = 0; i < numHearts; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+        heart.style.animationDelay = (Math.random() * 10) + 's';
+        container.appendChild(heart);
+      }
+    </script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+@import url("https://fonts.googleapis.com/css2?family=Playwrite+Australia+QLD&family=Quicksand:wght@300;400;700&display=swap");
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 3rem;
+  font-family: "Quicksand", sans-serif;
+  font-size: 16px;
+  color: #777;
+  background: #2d1b55;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 0;
+  font-weight: normal;
+}
+
+/*** <--- DEMO STYLES ---> ***/
+.wrapper {
+  position: relative;
+}
+
+#scene {
+  position: relative;
+  overflow: visible;
+  width: 500px;
+  max-width: 100%;
+  min-height: 500px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#scene::after {
+  content: "";
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  background: transparent;
+}
+
+.text {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
+  width: 100%;
+  text-align: center;
+}
+.text h1 {
+  font-size: 3.5em;
+  font-weight: 700;
+  line-height: 40px;
+  color: #EEEEFF;
+  text-shadow: 0 0 1px #41277C, 0 0 15px rgba(238, 238, 255, 0.85);
+}
+.text h2 {
+  font-weight: 700;
+  font-size: 2.5em;
+  color: #6e08f3;
+}
+
+.snow {
+  display: none; /* hide snowflakes */
+}
+
+/* Heart shape */
+.heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 250px;
+  height: 250px;
+  background: #e63946;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  box-shadow: 0 0 40px rgba(230, 57, 70, 0.7);
+}
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  background: #e63946;
+  border-radius: 50%;
+  box-shadow: 0 0 40px rgba(230, 57, 70, 0.7);
+}
+.heart::before {
+  top: 0;
+  left: 125px;
+}
+.heart::after {
+  top: -125px;
+  left: 0;
+}
+
+/* Quote text on left and right */
+.quote.left,
+.quote.right {
+  position: fixed;
+  top: 50%;
+  width: 200px;
+  font-family: cursive;
+  font-size: 1.8em;
+  line-height: 1.4;
+  color: #EEEEFF;
+  transform: translateY(-50%);
+  text-align: center;
+  z-index: 10;
+}
+
+.platform-message {
+  font-family: cursive;
+  font-size: 1.8em;
+  line-height: 1.4;
+  color: #EEEEFF;
+  text-align: center;
+  margin-top: 10px;
+}
+.quote.left {
+  left: 160px;
+}
+.quote.right {
+  right: 160px;
+}
+
+/* Remove gift box and bow styles */
+.gift-box,
+.ribbon-horizontal,
+.ribbon-vertical,
+.bow {
+  display: none;
+}
+
+/* YouTube button styles */
+.youtube-button {
+  display: block;
+  margin: 0 auto;
+  padding: 12px 24px;
+  font-family: "Codystar", cursive;
+  font-size: 1.5em;
+  color: #fff;
+  background-color: #ff0000;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 0 10px #ff0000;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.youtube-button:hover {
+  background-color: #cc0000;
+  box-shadow: 0 0 20px #cc0000;
+}
+
+
+.platform {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400px;
+  height: 100px;
+  padding-top: 50px;
+  background: #2d1b55;
+  border-radius: 0 0 5px 5px;
+}
+.platform::before {
+  content: "❤️ ❤️ ❤️ ❤️ ❤️";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  background: #9FB4C7;
+  border-radius: 0 0 5px 5px;
+  font-size: 20px;
+  line-height: 30px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  color: #e63946;
+  z-index: 1;
+}
+
+@-webkit-keyframes blow {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  20% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0.5;
+    transform: translate(0, 500px);
+  }
+}
+
+@keyframes blow {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  20% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0.5;
+    transform: translate(0, 500px);
+  }
+}
+/* Falling tiny hearts animation */
+.falling-hearts {
+  position: absolute;
+  top: 0;
+  left: -1000px;
+  width: 800%;
+  height: 150px; /* restrict height to above the big heart */
+  pointer-events: none;
+  overflow: visible;
+  z-index: 0;
+}
+
+.falling-hearts .heart {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #e63946;
+  transform: rotate(-45deg);
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  border-radius: 3px 3px 0 0;
+  box-shadow: 0 0 5px rgba(230, 57, 70, 0.7);
+  opacity: 0; /* initially invisible */
+  animation-fill-mode: forwards; /* retain end state */
+}
+
+.falling-hearts .heart::before,
+.falling-hearts .heart::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #e63946;
+  border-radius: 50%;
+  box-shadow: 0 0 5px rgba(230, 57, 70, 0.7);
+}
+
+.falling-hearts .heart::before {
+  top: 0;
+  left: 5px;
+}
+
+.falling-hearts .heart::after {
+  top: -5px;
+  left: 0;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-150px) rotate(-45deg);
+    opacity: 1; /* fade in at start */
+  }
+  100% {
+    transform: translateY(600px) rotate(-45deg);
+    opacity: 0;
+  }
+}
+
+@media all and (max-width: 520px) {
+  .wrapper {
+    transform: scale(0.6);
+  }
+}
